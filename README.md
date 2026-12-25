@@ -1,23 +1,44 @@
 # Beat the Rookie
 
-A chess bot that knows the rules and nothing else. For every move it could make, it finishes the game at random many times, counts the wins and losses, and plays the move with the best score.
-
-From **Rookie Season, episode 1: Can luck play chess?** on [Slowly Brewed Tech](https://www.youtube.com/@SlowlyBrewedTech).
+A little chess bot that starts with the rules and nothing else, and gets smarter every episode. From **Rookie Season** on [Slowly Brewed Tech](https://www.youtube.com/@SlowlyBrewedTech).
 
 ## Play it
 
-Open `index.html` in any browser. It's one file, with nothing to install, and it works offline.
+- **Round one, the Rookie that runs on luck:** https://slowlybrewedtech.github.io/beat-the-rookie/ (my score: 9 wins and 1 very embarrassing draw)
+- **Round two, the Rookie that knows its prices:** https://slowlybrewedtech.github.io/beat-the-rookie/round-two.html (my score: 3 wins, 1 draw, 1 loss)
 
-- **Just play:** choose 1, 10, 100 or 1,000 random games per move.
-- **10-game challenge:** the Rookie gets more random games as you go. My score was 9 wins and 1 very embarrassing draw.
+Each one is a single file with nothing to install. Download it and it works offline too.
 
-## Read the code
+## Episode 2: what is a queen worth?
 
-`rookie.py` is the short Python version from the video.
+**Learn the prices** (no extra packages needed, takes a few seconds):
+
+```
+python3 learn_prices.py
+```
+
+It looks at 300,000 photos from 30,000 random games, and nudges its prices after each one. With a pawn as 1, the queen comes out at about 4.6.
+
+```
+python3 learn_prices.py photos_rookie.csv
+```
+
+Same code, but learning from the new Rookie's own games. Now the queen is about 12.3.
 
 ```
 pip install chess
+python3 learn_prices.py play 3000
 ```
+
+This plays new random games first, then learns from them (about a minute). With so few games the prices jump around from run to run, so try more if you have time.
+
+**The new Rookie** is in `rookie2.py`. Before each move it asks: what's the worst you could do to me? Run it to see the two-pawns board from the video.
+
+A photo is one row: how many extra pieces White has (a minus means Black has them), and whether White won. Photos are never taken in the middle of a trade.
+
+## Episode 1: can luck play chess?
+
+`rookie.py` finishes the game at random many times for every move it could make, counts the wins and losses, and plays the move with the best score.
 
 ```python
 import chess
