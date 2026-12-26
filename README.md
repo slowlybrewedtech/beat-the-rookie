@@ -6,8 +6,25 @@ A little chess bot that starts with the rules and nothing else, and gets smarter
 
 - **Round one, the Rookie that runs on luck:** https://slowlybrewedtech.github.io/beat-the-rookie/ (my score: 9 wins and 1 very embarrassing draw)
 - **Round two, the Rookie that knows its prices:** https://slowlybrewedtech.github.io/beat-the-rookie/round-two.html (my score: 3 wins, 1 draw, 1 loss)
+- **Round three, the Rookie that dreams of checkmate:** https://slowlybrewedtech.github.io/beat-the-rookie/round-three.html (my score: 4 wins, 1 loss)
 
 Each one is a single file with nothing to install. Download it and it works offline too.
+
+## Episode 3: look all the way to checkmate?
+
+```
+pip install chess
+python3 rookie3.py
+```
+
+It runs the two examples from the video:
+
+- **The city.** Spreading out evenly checks 240 corners. Leaning towards the station (A*) checks 38, and the road is just as short.
+- **The queen next to the pawn.** The dreamer plays it, because one reply out of 32 would let it checkmate. The careful one asks its old question first, so it never gets that far.
+
+`rookie3.py` needs `rookie2.py` in the same folder. It has two players: `dreamer` picks any move with a dream, and `careful` only dreams between moves that are already safe. Python is slow at this, so a move can take a while when there are lots of pieces around. The page runs the same idea in faster code.
+
+In round three you play five games: three against the dreamer and two against the careful one, in a random order. You find out which was which after each game.
 
 ## Episode 2: what is a queen worth?
 
