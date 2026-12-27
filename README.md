@@ -7,8 +7,25 @@ A little chess bot that starts with the rules and nothing else, and gets smarter
 - **Round one, the Rookie that runs on luck:** https://slowlybrewedtech.github.io/beat-the-rookie/ (my score: 9 wins and 1 very embarrassing draw)
 - **Round two, the Rookie that knows its prices:** https://slowlybrewedtech.github.io/beat-the-rookie/round-two.html (my score: 3 wins, 1 draw, 1 loss)
 - **Round three, the Rookie that dreams of checkmate:** https://slowlybrewedtech.github.io/beat-the-rookie/round-three.html (my score: 4 wins, 1 loss)
+- **Round four, the Rookie that keeps asking:** https://slowlybrewedtech.github.io/beat-the-rookie/round-four.html (my score: 2 wins, 1 draw, 2 losses)
 
 Each one is a single file with nothing to install. Download it and it works offline too.
+
+## Episode 4: what if it never stops asking?
+
+```
+pip install chess
+python3 rookie4.py
+```
+
+It takes a few seconds, and it shows the two boards from the video:
+
+- **The knight it gives away.** The Rookie that asks once has one favourite move, and it's knight takes pawn. The one that finishes the fight has 24 favourites, and that isn't one of them.
+- **Turing's last move, 1952.** The one that finishes the fight picks queen takes pawn (Qxd6), the same move that lost Turing's side its queen.
+
+`rookie4.py` needs `rookie2.py` in the same folder. It has three players: `asks_once`, `asks_once_then_fights` and `asks_twice`. The skipping from the video (alpha-beta pruning) is the `if best >= enough` line. `asks_twice` is slow in Python, so give it time. The page runs the same idea in faster code.
+
+In round four you play five games: three against the one that asks once and finishes the fight, and two against the one that asks twice, in a random order. You find out which was which after each game.
 
 ## Episode 3: look all the way to checkmate?
 
