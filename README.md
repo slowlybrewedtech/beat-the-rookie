@@ -8,8 +8,29 @@ A little chess bot that starts with the rules and nothing else, and gets smarter
 - **Round two, the Rookie that knows its prices:** https://slowlybrewedtech.github.io/beat-the-rookie/round-two.html (my score: 3 wins, 1 draw, 1 loss)
 - **Round three, the Rookie that dreams of checkmate:** https://slowlybrewedtech.github.io/beat-the-rookie/round-three.html (my score: 4 wins, 1 loss)
 - **Round four, the Rookie that keeps asking:** https://slowlybrewedtech.github.io/beat-the-rookie/round-four.html (my score: 2 wins, 1 draw, 2 losses)
+- **Round five, the Rookie with a brain:** https://slowlybrewedtech.github.io/beat-the-rookie/round-five.html (my score: 1 win, 1 draw, 3 losses)
 
 Each one is a single file with nothing to install. Download it and it works offline too.
+
+## Episode 5: can it just look, and know?
+
+```
+pip install chess numpy
+python3 rookie5.py
+```
+
+It takes a few seconds, and it shows the boards from the video:
+
+- **The pawn one step from the end.** Both sides own the same pieces, so counting says it's a draw. The brain gives White 70 out of 100. Put that one pawn back home and it says 52.
+- **The knight it gives away.** Only looking, it takes the pawn (Nxe5) and loses the knight. With its question back, it brings out the other knight instead (Nc3).
+
+`rookie5.py` needs `brain.npz`, `rookie4.py` and `rookie2.py` in the same folder. `brain.npz` is the whole brain: 8 neurons, 6,161 numbers. Four sets of numbers are inside: `prices` (768 for each neuron, one for every kind of piece on every square), `bias`, `loud` (how loud each neuron's vote is) and `last`.
+
+It learned from 64,600 games the episode 4 Rookie played against itself, more than 11 million boards, 6 times through. The learning ran in a faster program (C), so it isn't in this file. The brain in `brain.npz` is the exact one from the video.
+
+It has two players: `only_looks` tries each move and takes the board it likes best, and `looks_and_asks` also checks what you could do back.
+
+In round five you play five games: three against the one that looks and asks, and two against the one that only looks, in a random order. After each game you find out which was which, and you see what it thought its chances were after every move.
 
 ## Episode 4: what if it never stops asking?
 
