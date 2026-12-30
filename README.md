@@ -12,6 +12,33 @@ A little chess bot that starts with the rules and nothing else, and gets smarter
 
 Each one is a single file with nothing to install. Download it and it works offline too.
 
+## Episode 6: which moves are worth a look?
+
+**See what the pointer likes** (takes a second):
+
+```
+pip install chess numpy
+python3 point.py
+```
+
+It shows the boards from the video, with the score and the share of 100% for its favourite moves. `point.py` needs `pointer.npz` in the same folder: that's the network from the video, 128 neurons. Give it any board you like:
+
+```
+python3 point.py "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+```
+
+**Train your own** (a few minutes):
+
+```
+pip install numpy
+python3 train_pointer.py
+python3 point.py my_pointer.npz
+```
+
+It practises on the boards in `practice.npz` by copying what its teacher played, and takes an exam after every lap. In our test the teacher's move was in its top five 29% of the time before any practice, and 64% after three laps. The one in the video gets 78%, because it practised on 3.4 million boards and this file has 200,000. The push from the video, what it said minus what it should've said, is the `push = ` line.
+
+The Rookie that only looks at its five favourites, and the answer to why it lost, come with episode 7.
+
 ## Episode 5: can it just look, and know?
 
 ```
