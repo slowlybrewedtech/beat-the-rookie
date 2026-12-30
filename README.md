@@ -9,8 +9,26 @@ A little chess bot that starts with the rules and nothing else, and gets smarter
 - **Round three, the Rookie that dreams of checkmate:** https://slowlybrewedtech.github.io/beat-the-rookie/round-three.html (my score: 4 wins, 1 loss)
 - **Round four, the Rookie that keeps asking:** https://slowlybrewedtech.github.io/beat-the-rookie/round-four.html (my score: 2 wins, 1 draw, 2 losses)
 - **Round five, the Rookie with a brain:** https://slowlybrewedtech.github.io/beat-the-rookie/round-five.html (my score: 1 win, 1 draw, 3 losses)
+- **Round seven, the Rookie that points and shares out its looks:** https://slowlybrewedtech.github.io/beat-the-rookie/round-seven.html (my score: 1 draw, 4 losses. Ouch.)
 
 Each one is a single file with nothing to install. Download it and it works offline too.
+
+## Episode 7: why did it lose?
+
+```
+pip install chess numpy
+python3 rookie7.py
+```
+
+It takes a few seconds, and it shows the boards from the video:
+
+- **Who gets look number 10?** The knight: good 60 + curious 12 = 72. The pawn: good 49 + curious 25 = 74. The pawn gets it.
+- **Watch it change its mind.** After 20 looks it still wants the knight, and that move loses to a checkmate. After 800 looks the pawn has 664 of them and the knight has 34.
+- **The checkmate it never looked at.** With 800 looks, not one goes to it. With 2,400, it finds it.
+
+`rookie7.py` needs `pointer.npz`, `brain.npz`, `rookie5.py`, `rookie4.py` and `rookie2.py` in the same folder. The curiosity sum is the `curious = ` line in `next_look`. There it runs from -1 to +1, so the 75 from the video's description is 1.5 here. Change it and see what happens: bigger explores more, smaller sticks to its favourites.
+
+In round seven you play five games. One Rookie only ever looks at its five favourites. The other gets 800 looks to share out, and no move is banned. You find out which one you played after each game.
 
 ## Episode 6: which moves are worth a look?
 
@@ -37,7 +55,7 @@ python3 point.py my_pointer.npz
 
 It practises on the boards in `practice.npz` by copying what its teacher played, and takes an exam after every lap. In our test the teacher's move was in its top five 29% of the time before any practice, and 64% after three laps. The one in the video gets 78%, because it practised on 3.4 million boards and this file has 200,000. The push from the video, what it said minus what it should've said, is the `push = ` line.
 
-The Rookie that only looks at its five favourites, and the answer to why it lost, come with episode 7.
+Why the Rookie that only looks at its five favourites lost: that's episode 7, above.
 
 ## Episode 5: can it just look, and know?
 
