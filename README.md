@@ -10,8 +10,36 @@ A little chess bot that starts with the rules and nothing else, and gets smarter
 - **Round four, the Rookie that keeps asking:** https://slowlybrewedtech.github.io/beat-the-rookie/round-four.html (my score: 2 wins, 1 draw, 2 losses)
 - **Round five, the Rookie with a brain:** https://slowlybrewedtech.github.io/beat-the-rookie/round-five.html (my score: 1 win, 1 draw, 3 losses)
 - **Round seven, the Rookie that points and shares out its looks:** https://slowlybrewedtech.github.io/beat-the-rookie/round-seven.html (my score: 1 draw, 4 losses. Ouch.)
+- **Round eight, the Rookie that taught itself:** https://slowlybrewedtech.github.io/beat-the-rookie/round-eight.html (my score: 1 win, 4 losses)
 
 Each one is a single file with nothing to install. Download it and it works offline too.
+
+## Episode 8: what if it taught itself?
+
+**See the boards from the video** (takes a few seconds):
+
+```
+pip install chess numpy
+python3 rookie8.py
+```
+
+- **The lesson.** First instinct likes the knight. After 800 looks it plays the pawn instead: 664 looks for the pawn, 34 for the knight.
+- **The game I won.** After its pawn move, my queen move is number 10 on its list, and it gets 4 of the 800 looks.
+- **Starting from nothing.** They have no queen, and before any games it gives itself 49 out of 100. After ten rounds against itself: 87.
+
+`rookie8.py` needs `self_taught.npz`, `from_nothing.npz`, `pointer.npz`, `brain.npz`, `rookie7.py`, `rookie5.py`, `rookie4.py` and `rookie2.py` in the same folder.
+
+**Watch one teach itself, from random numbers** (a minute or two):
+
+```
+python3 teach_itself.py
+```
+
+It plays 60 games against itself, keeps every board as a lesson, and learns once. That's far too few games to get good, so the answers barely move, and most of that is luck. Try more games: `python3 teach_itself.py 300 50` is 300 games with 50 looks a move. The random turn from the video is the `random_turn` function.
+
+**The fast program:** `self_play.c` made the thousands of games in the video. The commands are at the top of the file, and you need a C compiler like gcc.
+
+In round eight you play five games: three against the one that taught itself, and two against the one that stopped at its teacher, in a random order. You find out which was which after each game.
 
 ## Episode 7: why did it lose?
 
