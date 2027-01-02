@@ -11,8 +11,54 @@ A little chess bot that starts with the rules and nothing else, and gets smarter
 - **Round five, the Rookie with a brain:** https://slowlybrewedtech.github.io/beat-the-rookie/round-five.html (my score: 1 win, 1 draw, 3 losses)
 - **Round seven, the Rookie that points and shares out its looks:** https://slowlybrewedtech.github.io/beat-the-rookie/round-seven.html (my score: 1 draw, 4 losses. Ouch.)
 - **Round eight, the Rookie that taught itself:** https://slowlybrewedtech.github.io/beat-the-rookie/round-eight.html (my score: 1 win, 4 losses)
+- **Round nine, the Rookie that learned from people:** https://slowlybrewedtech.github.io/beat-the-rookie/round-nine.html (my score: 1 draw, 4 losses. And it guessed 56 of my 143 moves.)
+- **Round ten, the Rookie with better eyes:** https://slowlybrewedtech.github.io/beat-the-rookie/round-ten.html (my score: 1 win, 4 losses. But the win was against the one with better eyes!)
 
 Each one is a single file with nothing to install. Download it and it works offline too.
+
+## Episode 10: what if it had better eyes?
+
+**See the boards from the video** (takes a few seconds):
+
+```
+pip install chess numpy
+python3 rookie10.py
+```
+
+- **The free queen.** One glance with the old eyes takes a pawn. With better eyes it takes the queen, and it's more than 99% sure.
+- **The rook nobody guards.** The old eyes bring out a knight and leave it there. The better eyes move it to safety.
+- **Move ten.** The old eyes say knight f6. The better eyes say knight e7... and then White's knight goes to f6, and that's checkmate. With 800 looks it plays queen h4 instead.
+
+`rookie10.py` needs `better_eyes.npz`, `people.npz`, `pointer.npz`, `brain.npz`, `rookie9.py`, `rookie7.py`, `rookie5.py`, `rookie4.py` and `rookie2.py` in the same folder.
+
+The new eyes are two functions. `see` is what it's told about the board: who stands where, which pieces are attacked, which are guarded, and where the last move landed. `about` is what it's told about a move: what moves, what it takes, whether the new square is attacked or guarded, and whether it's check. These extra clues are called features. Nobody tells it that being attacked is bad.
+
+In round ten you play five games: three against the one with better eyes, and two against the one with the old eyes, in a random order. Both guess every move of yours before you play it. After each game you find out which Rookie it was, and how many of your moves each one guessed.
+
+## Episode 9: what if it learned from us?
+
+**See the boards from the video** (takes a few seconds):
+
+```
+pip install chess numpy
+python3 rookie9.py
+```
+
+- **Seven knights.** My game, move by move: what it thought I'd play, and what I played. It says knight f6 seven times.
+- **Everybody castles.** One glance says castle. After 800 looks it says bishop d4, which is what I played.
+- **Grab it!** The pawn it's 93% sure a person would take, just before the other pawn becomes a queen.
+
+`rookie9.py` needs `people.npz`, `pointer.npz`, `brain.npz`, `rookie7.py`, `rookie5.py`, `rookie4.py` and `rookie2.py` in the same folder. Only the pointer learned from people. The brain that says who's winning is still the one from episode 5.
+
+**Teach your own** (about three minutes):
+
+```
+python3 learn_from_people.py
+```
+
+It starts from random numbers and practises on moves that real people played. Before any practice it guesses the person's move 5% of the time, and after three laps about 28%. The one in the video gets 34%, because it practised on more than a million moves and `people_practice.npz` has about 200,000. The boards come from public Lichess games, and there are no names in the file.
+
+In round nine you play five games: three against the one that learned from people, and two against the one that taught itself, in a random order. Before every move of yours, it also guesses what you'll play. After each game you find out which Rookie it was, and how many of your moves it guessed.
 
 ## Episode 8: what if it taught itself?
 
